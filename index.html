@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday to my Womanz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #ff9a9e;
+            --secondary-color: #fecfef;
+            --accent-color: #6b8c42;
+            --text-color: #4a4a4a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            background-color: #333; 
+        }
+
+        /* 1. SCENIC BACKGROUND */
+        .background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1490750967868-58cb75063ed4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* 2. MAIN CONTAINER */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 3. THE BOBA BUTTON */
+        .boba-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .boba-svg {
+            width: 80px;
+            height: 80px;
+        }
+
+        /* 4. THE CARD REVEAL */
+        .card {
+            display: none;
+            background: rgba(255, 255, 255, 0.98);
+            color: var(--text-color);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 90%;
+            width: 450px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 8px solid var(--primary-color);
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+            max-height: 85vh;
+            overflow-y: auto; 
+        }
+
+        .card h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* --- PHOTO STYLE (NO CROP) --- */
+        .photo-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden; 
+            background-color: #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            line-height: 0; 
+            cursor: pointer; /* Shows hand cursor */
+            transition: transform 0.1s;
+        }
+
+        /* Click feedback */
+        .photo-wrapper:active {
+            transform: scale(0.98);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .label {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #444;
+            line-height: normal;
+            z-index: 2;
+        }
+
+        .kids-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* --- PETS SECTION --- */
+        .c-pets {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px dashed #ccc;
+        }
+        .pets-title {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-align: left;
+            line-height: normal;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .cta-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* --- MODAL (POPUP) STYLES --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ANIMATIONS */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        @keyframes slideUp {
+            from {transform: translateY(100px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <div class="container" id="mainContainer">
+        <h1 id="welcomeText">Happy Birthday to My Womanz!</h1>
+        <p id="subText" style="font-size: 1.2rem; margin-bottom: 30px;">Tap for your surprise...</p>
+        
+        <button class="boba-btn" onclick="revealSurprise()">
+            <svg class="boba-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 30 L25 90 Q26 95 35 95 H65 Q74 95 75 90 L80 30 Z" fill="#E6C8A6" stroke="#4A3B2C" stroke-width="3"/>
+                <path d="M15 30 H85 Q85 20 50 20 Q15 20 15 30" fill="#FFF" stroke="#4A3B2C" stroke-width="3"/>
+                <path d="M45 20 L55 5" stroke="#D35F5F" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="35" cy="80" r="4" fill="#3E2723"/>
+                <circle cx="50" cy="80" r="4" fill="#3E2723"/>
+                <circle cx="65" cy="80" r="4" fill="#3E2723"/>
+                <circle cx="42" cy="70" r="4" fill="#3E2723"/>
+                <circle cx="58" cy="70" r="4" fill="#3E2723"/>
+            </svg>
+        </button>
+
+        <div class="card" id="birthdayCard">
+            <h2>You are our World</h2>
+            
+            <div class="photo-wrapper" onclick="openModal(this)">
+                <img src="images/us.jpg" alt="Us">
+                <div class="label">Us ⛳</div>
+            </div>
+
+            <div class="photo-wrapper" onclick="openModal(this)">
+                <img src="images/family1.jpg" alt="Family">
+                <div class="label">Family</div>
+            </div>
+
+            <div class="kids-row">
+                <div class="photo-wrapper" onclick="openModal(this)">
+                    <img src="images/cillian2.jpg" alt="9 Years Old">
+                    <div class="label">Cillian</div>
+                </div>
+                <div class="photo-wrapper" onclick="openModal(this)">
+                    <img src="images/Oliver.jpg" alt="1 Year Old">
+                    <div class="label">Oliver</div>
+                </div>
+            </div>
+
+            <div class="c-pets">
+                <div class="pets-title">🐾 The Furry Crew</div>
+                
+                <div class="pets-grid">
+                    <div class="photo-wrapper" onclick="openModal(this)">
+                        <img src="images/soju.jpg" alt="Soju">
+                        <div class="label">Soju</div>
+                    </div>
+                    <div class="photo-wrapper" onclick="openModal(this)">
+                        <img src="images/cam.jpg" alt="Cam">
+                        <div class="label">Cam</div>
+                    </div>
+                    <div class="photo-wrapper" onclick="openModal(this)">
+                        <img src="images/whiskey.jpg" alt="Whiskey">
+                        <div class="label">Whiskey</div>
+                    </div>
+                    <div class="photo-wrapper" onclick="openModal(this)">
+                        <img src="images/shiro.jpg" alt="Shiro">
+                        <div class="label">Shiro</div>
+                    </div>
+                </div>
+
+                <div class="photo-wrapper" style="margin-bottom: 0;" onclick="openModal(this)">
+                    <img src="images/zoo.jpg" alt="The Whole Zoo">
+                    <div class="label">The Zoo</div>
+                </div>
+            </div>
+
+            <p class="message">
+                To the best Mom, beautiful wife and kbbq/crawfish eating partner. Watching you grow our family and love our zoo of animals makes me happier than a hole-in-one. Happy Birthday!
+            </p>
+
+            <button class="cta-btn" onclick="alert('Happy Birthday!')">🎉 </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // BOBA REVEAL FUNCTION
+        function revealSurprise() {
+            document.querySelector('.boba-btn').style.display = 'none';
+            document.querySelector('#welcomeText').style.display = 'none';
+            document.querySelector('#subText').style.display = 'none';
+            document.getElementById('birthdayCard').style.display = 'block';
+            launchConfetti();
+        }
+
+        // CONFETTI FUNCTION
+        function launchConfetti() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+            var interval = setInterval(function() {
+                if (Date.now() > end) return clearInterval(interval);
+                confetti({
+                    startVelocity: 30, spread: 360, ticks: 60, zIndex: 0,
+                    particleCount: 50 * ((end - Date.now()) / duration),
+                    origin: { x: Math.random(), y: Math.random() - 0.2 }
+                });
+            }, 250);
+        }
+
+        // MODAL FUNCTIONS
+        function openModal(element) {
+            var modal = document.getElementById("imageModal");
+            var modalImg = document.getElementById("img01");
+            // Find the image inside the clicked wrapper
+            var imgInside = element.querySelector('img');
+            
+            modal.style.display = "flex";
+            modalImg.src = imgInside.src;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
